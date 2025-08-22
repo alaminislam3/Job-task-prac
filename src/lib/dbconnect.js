@@ -2,7 +2,7 @@ import { MongoClient, ServerApiVersion }  from "mongodb";
 
 export const collectionNameObj = {
   productCollection: "coffeekhao",
-  bestselling: "bestSelling",
+  userCollection: "test_user",
 };
    export default function dbconnect(collectionName) {
     

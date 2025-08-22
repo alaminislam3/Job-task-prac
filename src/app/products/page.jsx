@@ -5,7 +5,7 @@ import Link from "next/link";
 export default async function ProductPage() {
   const coffeeCollection = dbconnect(collectionNameObj.productCollection);
   const data = await coffeeCollection.find({}).toArray();
-  console.log(data);
+  // console.log(data);
 
   return (
     <div className="container mx-auto px-4 py-10">

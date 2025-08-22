@@ -1,10 +1,10 @@
 import dbConnect, { collectionNameObj } from "@/lib/dbconnect";
 import { ObjectId } from "mongodb";
 
-export const revalidate = 0; // Disable cache
+export const revalidate = 0; 
 
 export default async function newproductdetails({ params }) {
-  // ID valid কিনা check
+  
   if (!ObjectId.isValid(params.id)) {
     return <p>Invalid Product ID</p>;
   }
@@ -14,7 +14,7 @@ export default async function newproductdetails({ params }) {
   let product;
   try {
     product = await coffeeCollection.findOne({
-      _id: new ObjectId(params.id),
+      _id: new ObjectId(params._id),
     });
   } catch (error) {
     console.error("DB Error:", error);

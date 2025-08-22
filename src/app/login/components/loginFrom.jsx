@@ -1,0 +1,90 @@
+"use client";
+import React from "react";
+import { signIn } from "next-auth/react";
+import { FaGoogle } from "react-icons/fa";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import Swal from "sweetalert2";
+
+export default function LoginForm() {
+  const router = useRouter();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
+    console.log({ email, password });
+
+    try {
+      const response = await signIn("credentials", {
+        email,
+        password,
+        callbackUrl: "/",
+        redirect: false,
+      });
+
+      if (response.ok) {
+        Swal.fire({
+          icon: "success",
+          title: "Success",
+          text: "Logged In successfully",
+          timer: 2000,
+          showConfirmButton: false,
+        });
+        router.push("/");
+        form.reset();
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "Failed",
+          text: "FAILED to Log In",
+        });
+      }
+    } catch (error) {
+      console.log(error);
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: "Something went wrong!",
+      });
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="w-full max-w-lg space-y-8">
+      <label className="form-control w-full">
+        <div className="label w-full">
+          <span className="label-text  font-bold">Email</span>
+        </div>
+        <input
+          type="text"
+          name="email"
+          placeholder="Type here"
+          className="input input-bordered w-full"
+        />
+      </label>
+      <label className="form-control w-full">
+        <div className="label w-full">
+          <span className="label-text font-bold">Password</span>
+        </div>
+        <input
+          type="password"
+          name="password"
+          placeholder="Type here"
+          className="input input-bordered w-full"
+        />
+      </label>
+      <button className="w-full h-12 mt-2 bg-white text-black font-bold">
+        Sign In
+      </button>
+      <p className="text-center">Or Sign In with</p>
+      <p className="text-center">
+        Already have an account?{" "}
+        <Link href="/register" className="text-white font-bold">
+          Register
+        </Link>
+      </p>
+    </form>
+  );
+}
