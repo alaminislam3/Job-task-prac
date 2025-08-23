@@ -1,8 +1,9 @@
-import { loginUser } from "@/app/action/auth/loginuser";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
-import { signIn } from "next-auth/react";
+// import { signIn } from "next-auth/react";
 import dbConnect, { collectionNameObj } from "./dbconnect";
+import { loginUser } from "@/app/action/auth/loginUser";
+import { signIn } from "next-auth/react";
 
 export const authOptions = {
   // Configure one or more authentication providers

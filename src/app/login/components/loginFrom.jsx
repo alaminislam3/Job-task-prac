@@ -32,7 +32,7 @@ export default function LoginForm() {
           timer: 2000,
           showConfirmButton: false,
         });
-        router.push("/");
+        router.push("/products");
         form.reset();
       } else {
         Swal.fire({
