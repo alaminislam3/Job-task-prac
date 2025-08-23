@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./Shared/Navbar";
 import Footer from "./Shared/Footer";
+import NextAuthProvider from "@/app/Providers/NextAuthProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,10 +25,19 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Navbar></Navbar>
+
+        <NextAuthProvider>  
+        
+          <header>
+            
+          <Navbar></Navbar>
+            </header>      
         
         {children}
         <Footer></Footer>
+    
+        </NextAuthProvider>
+
       </body>
     </html>
   );

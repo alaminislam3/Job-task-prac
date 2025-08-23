@@ -7,7 +7,7 @@ import LoginForm from "./components/loginFrom";
 export default function LoginPage() {
   return (
     <>
-      <h1 className="text-3xl font-bold text-center my-8">Login</h1>
+      <h1 className="text-3xl font-bold text-center py-20">Login</h1>
       <section className="container ">
         {/* Left Section */}
         

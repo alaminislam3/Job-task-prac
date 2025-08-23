@@ -56,16 +56,16 @@ export default function RegisterForm() {
   };
 
   return (
-    <div className="relative w-full min-h-screen flex items-center justify-center">
+    <div className="relative w-full  flex items-center justify-center">
       {loading && (
         <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-40 z-50">
           <div className="w-12 h-12 border-4 border-t-transparent border-white rounded-full animate-spin"></div>
         </div>
       )}
-
+      
       <form
         onSubmit={handleSubmit}
-        className="w-1/2 mx-auto justify-center space-y-8 z-10"
+        className="w-1/2 mx-auto justify-center py-10"
       >
         <label className="form-control w-full">
           <div className="label w-full">

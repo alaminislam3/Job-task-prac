@@ -7,9 +7,9 @@ export default function Footer() {
     <aside>
       
       <p>
-        CoffeeKhor Industries Ltd.
+        CoffeeLover Industries Ltd.
         <br />
-        Providing reliable tech since 1992
+        Providing reliable coffee since 1992
       </p>
     </aside>
     <nav>

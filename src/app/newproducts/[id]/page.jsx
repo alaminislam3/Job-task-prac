@@ -14,7 +14,7 @@ export default async function newproductdetails({ params }) {
   let product;
   try {
     product = await coffeeCollection.findOne({
-      _id: new ObjectId(params._id),
+      _id: new ObjectId(params.id),
     });
   } catch (error) {
     console.error("DB Error:", error);

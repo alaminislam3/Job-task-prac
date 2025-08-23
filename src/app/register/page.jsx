@@ -7,8 +7,8 @@ import RegisterForm from "./components/Registerform";
 export default function RegisterPage() {
   return (
     <>
-      <h1 className="text-3xl font-bold text-center my-8">Register</h1>
-      <section className="container mx-auto ">
+      <h1 className="text-3xl font-bold text-center py-20 ">Register</h1>
+      <section className="container">
         {/* Left Section */}
         
 

@@ -1,5 +1,5 @@
 import CredentialsProvider from "next-auth/providers/credentials";
-import GoogleProvider from "next-auth/providers/google";
+
 // import { signIn } from "next-auth/react";
 import dbConnect, { collectionNameObj } from "./dbconnect";
 import { loginUser } from "@/app/action/auth/loginUser";
@@ -39,10 +39,7 @@ export const authOptions = {
         }
       },
     }),
-    GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-    }),
+   
   ],
   pages: {
     signIn: "/login",
