@@ -19,6 +19,6 @@ git clone <your-repo-url>
 
 2.cd nextjs-job-task
 3.npm install
-4.MONGO_URI="mongodb+srv://coffeemonster:hRj3q6rrr44DbNFk@jhank.0gkcofh.mongodb.net/?retryWrites=true&w=majority&appName=Jhank"
-5.npm run dev
+
+4.npm run dev
 
